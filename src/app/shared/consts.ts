@@ -14,11 +14,11 @@ export const CATEGORY_CARDS: CategoryCard[] = [
     {
         name: 'Charms',
         slug: 'charms',
-        coverImage: 'assets/images/categories/charms.png'
+        coverImage: 'assets/images/categories/PORTADA-CHARMS.png'
     },
     {
         name: 'Argollas',
         slug: 'argollas',
-        coverImage: 'assets/images/categories/argollas.jpg'
+        coverImage: 'assets/images/categories/PORTADA-ARGOLLAS.jpg'
     }
 ];

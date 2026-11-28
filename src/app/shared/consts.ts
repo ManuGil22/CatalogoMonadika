@@ -14,7 +14,7 @@ export const CATEGORY_CARDS: CategoryCard[] = [
     {
         name: 'Charms',
         slug: 'charms',
-        coverImage: 'assets/images/categories/PORTADA-CHARMS.png'
+        coverImage: 'assets/images/categories/PORTADA-CHARMS.jpg'
     },
     {
         name: 'Argollas',

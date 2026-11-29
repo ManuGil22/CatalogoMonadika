@@ -150,6 +150,7 @@ $olive-border: rgba($olive, 0.45);
 
   &_name {
     margin: 0;
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
     font-size: clamp(1.05rem, 1.8vw, 1.25rem);
     font-weight: 600;
     line-height: 1.25;

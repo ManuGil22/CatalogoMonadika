@@ -43,6 +43,8 @@ export class CatalogStore {
                         .filter((item) => this.isValidProduct(item) && item.available !== false)
                         .map((item) => ({
                             ...item,
+                            name: this.toSentenceCase(item.name),
+                            category: this.toSentenceCase(item.category),
                             imageUrl: this.normalizeImageUrl(item.imageUrl, item.category)
                         }));
                     this.productsSubject.next(validProducts);
@@ -74,7 +76,7 @@ export class CatalogStore {
         return this.categoryCards$.pipe(
             map((cards) => {
                 const found = cards.find((card) => card.slug === normalizedSlug);
-                return found ? found.name : slug.replace(/-/g, ' ');
+                return found ? found.name : this.toSentenceCase(slug.replace(/-/g, ' '));
             })
         );
     }
@@ -87,6 +89,16 @@ export class CatalogStore {
             .replace(/[\u0300-\u036f]/g, '')
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/^-+|-+$/g, '');
+    }
+
+    private toSentenceCase(value: string): string {
+        const clean = (value ?? '').trim().replace(/\s+/g, ' ');
+        if (!clean) {
+            return '';
+        }
+
+        const lower = clean.toLocaleLowerCase('es');
+        return lower.charAt(0).toLocaleUpperCase('es') + lower.slice(1);
     }
 
     private normalizeImageUrl(rawUrl: string, category?: string): string {
@@ -151,7 +163,8 @@ export class CatalogStore {
                 (name): name is string => Boolean(name)
             );
 
-            for (const cleanName of candidateNames) {
+            for (const rawName of candidateNames) {
+                const cleanName = this.toSentenceCase(rawName);
                 const slug = this.toSlug(cleanName);
                 if (!slug) {
                     continue;

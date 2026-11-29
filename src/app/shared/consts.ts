@@ -1,16 +1,16 @@
 import { CategoryCard } from './category-card.model';
 
 export const CATEGORY_CARDS: CategoryCard[] = [
-    {
+    /* {
         name: 'Aros pasantes',
         slug: 'aros-pasantes',
-        coverImage: 'assets/images/categories/aro-pasante.jpg'
+        coverImage: ''
     },
     {
         name: 'Aros colgantes',
         slug: 'aros-colgantes',
-        coverImage: 'assets/images/categories/aro-colgante.jpg'
-    },
+        coverImage: ''
+    }, */
     {
         name: 'Charms',
         slug: 'charms',

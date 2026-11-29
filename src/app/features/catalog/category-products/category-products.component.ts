@@ -13,6 +13,7 @@ export type SortOption =
     | 'price-desc';
 
 export type SizeFilter = 'all' | 'chico' | 'mediano' | 'grande';
+export type ProductSizeValue = Exclude<SizeFilter, 'all'>;
 export type PageSizeOption = 10 | 20 | 50 | 100;
 
 interface SizeChip {
@@ -35,6 +36,10 @@ export class CategoryProductsComponent implements OnInit {
     private readonly pageSubject = new BehaviorSubject<number>(1);
     private readonly pageSizeSubject = new BehaviorSubject<PageSizeOption>(20);
     private readonly categoriesWithoutSizeFilter = new Set<string>(['argollas']);
+
+    // Configurá acá las categorías que muestran el chip de tamaño en cada card
+    private readonly categoriesWithSizeBadge = new Set<string>(['charms']);
+
     private readonly zoomSteps = [1, 1.75, 2.5] as const;
 
     private isDragging = false;
@@ -84,6 +89,9 @@ export class CategoryProductsComponent implements OnInit {
                     const hideSizeFilter =
                         this.categoriesWithoutSizeFilter.has(normalizedSlug) ||
                         this.categoriesWithoutSizeFilter.has(normalizedCat);
+                    const showSizeBadge =
+                        this.categoriesWithSizeBadge.has(normalizedSlug) ||
+                        this.categoriesWithSizeBadge.has(normalizedCat);
 
                     const effectiveSizeFilter: SizeFilter = hideSizeFilter ? 'all' : sizeFilter;
                     const filteredBySize = this.filterBySize(products, effectiveSizeFilter);
@@ -99,6 +107,7 @@ export class CategoryProductsComponent implements OnInit {
                         slug,
                         categoryName,
                         hideSizeFilter,
+                        showSizeBadge,
                         sort,
                         sizeFilter: effectiveSizeFilter,
                         totalItems,
@@ -296,6 +305,22 @@ export class CategoryProductsComponent implements OnInit {
             this.normalizeText(slug) === 'charms' ||
             this.normalizeText(categoryName) === 'charms'
         );
+    }
+
+    getProductSize(product: Product): ProductSizeValue | null {
+        const normalized = this.normalizeText(product.size);
+        if (normalized === 'chico' || normalized === 'mediano' || normalized === 'grande') {
+            return normalized;
+        }
+        return null;
+    }
+
+    getProductSizeLabel(product: Product): string {
+        const size = this.getProductSize(product);
+        if (!size) {
+            return '';
+        }
+        return size.charAt(0).toUpperCase() + size.slice(1);
     }
 
     private filterBySize(products: Product[], sizeFilter: SizeFilter): Product[] {

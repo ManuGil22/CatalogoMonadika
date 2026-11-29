@@ -75,9 +75,12 @@ $olive-border: rgba($olive, 0.45);
 
 .category-title {
   margin: 0;
+  font-family: 'Almarai', sans-serif;
   font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
   line-height: 1.15;
-  text-transform: capitalize;
+  text-transform: none;
 }
 
 .products-grid {
@@ -150,9 +153,10 @@ $olive-border: rgba($olive, 0.45);
 
   &_name {
     margin: 0;
-    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+    font-family: 'Almarai', sans-serif;
     font-size: clamp(1.05rem, 1.8vw, 1.25rem);
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.01em;
     line-height: 1.25;
     overflow-wrap: break-word;
   }

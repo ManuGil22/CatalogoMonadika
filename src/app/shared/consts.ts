@@ -12,13 +12,13 @@ export const CATEGORY_CARDS: CategoryCard[] = [
         coverImage: ''
     }, */
     {
+        name: 'Argollas',
+        slug: 'argollas',
+        coverImage: 'assets/images/categories/PORTADA-ARGOLLAS.jpg'
+    },
+    {
         name: 'Charms',
         slug: 'charms',
         coverImage: 'assets/images/categories/PORTADA-CHARMS.jpg'
     },
-    {
-        name: 'Argollas',
-        slug: 'argollas',
-        coverImage: 'assets/images/categories/PORTADA-ARGOLLAS.jpg'
-    }
 ];

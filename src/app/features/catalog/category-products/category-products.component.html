@@ -36,7 +36,6 @@
             <div class="product-card_body skeleton-body">
                 <span class="skeleton-block skeleton-line skeleton-line--title"></span>
                 <span class="skeleton-block skeleton-line skeleton-line--price"></span>
-                <span class="skeleton-block skeleton-btn"></span>
             </div>
         </article>
         }
@@ -93,11 +92,6 @@
                 <span class="product-card_price">
                     {{ product.price | currency:'ARS':'$':'1.0-0':'es-AR' }}
                 </span>
-                <a class="product-card_cta" [href]="getInstagramUrl(product)"
-                    [attr.target]="isMobileViewport() ? '_self' : '_blank'" rel="noopener noreferrer"
-                    (click)="askOnInstagram(product, $event)">
-                    Consultar por Instagram
-                </a>
             </div>
         </article>
         }

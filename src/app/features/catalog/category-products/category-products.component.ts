@@ -4,7 +4,6 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { BehaviorSubject, combineLatest, map, switchMap, tap } from 'rxjs';
 import { CatalogStore } from '../../../core/services/catalog-store.service';
 import { Product } from '../../../shared/product.model';
-import { environment } from '../../../../environments/environment';
 
 export type SortOption =
     | 'name-asc'
@@ -256,48 +255,6 @@ export class CategoryProductsComponent implements OnInit {
         if (typeof window !== 'undefined') {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-    }
-
-    getInstagramUrl(_product?: Product): string {
-        const instagramUsername = environment.instagramUsername?.replace(/^@/, '').trim();
-        if (!instagramUsername) {
-            return '';
-        }
-
-        return `https://ig.me/m/${instagramUsername}`;
-    }
-
-    isMobileViewport(): boolean {
-        return typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches;
-    }
-
-    askOnInstagram(product: Product, event?: Event): void {
-        const url = this.getInstagramUrl(product);
-        if (!url) {
-            return;
-        }
-
-        if (!this.isMobileViewport()) {
-            event?.preventDefault();
-            window.open(url, '_blank', 'noopener,noreferrer');
-            return;
-        }
-
-        const username = environment.instagramUsername?.replace(/^@/, '').trim();
-        if (!username) {
-            return;
-        }
-
-        const profileUrl = `https://www.instagram.com/${username}/`;
-        const fallbackTimer = window.setTimeout(() => {
-            if (!document.hidden) {
-                window.location.replace(profileUrl);
-            }
-        }, 1800);
-
-        const clearFallback = () => window.clearTimeout(fallbackTimer);
-        document.addEventListener('visibilitychange', clearFallback, { once: true });
-        window.addEventListener('pagehide', clearFallback, { once: true });
     }
 
     isCharmsCategory(slug: string, categoryName: string): boolean {
